@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f4f6" />
+    <title>Vivid Studio — Drawing, Animation &amp; Collab by Redrepost</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="topbar-brand" href="#overview">
+        <img src="./assets/icon-192.png" alt="Vivid Studio" />
+        <span>Vivid Studio</span>
+        <span class="topbar-author">by Redrepost</span>
+      </a>
+
+      <nav class="workspace-switch" aria-label="Sections">
+        <a class="workspace-tab is-active" href="#overview" data-nav="overview">Overview</a>
+        <a class="workspace-tab" href="#features" data-nav="features">Features</a>
+        <a class="workspace-tab" href="#downloads" data-nav="downloads">Downloads</a>
+        <a class="workspace-tab" href="#specs" data-nav="specs">Specs</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a
+          class="button is-sm"
+          href="https://vivid.redrepost84.workers.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Web App</a
+        >
+        <a class="button is-primary is-sm" href="#downloads">Download</a>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- Hero -->
+      <section class="hero-panel" id="overview">
+        <div class="hero-copy">
+          <div class="hero-tag-row">
+            <span class="studio-pill is-accent">Made by Redrepost</span>
+            <span class="studio-pill" id="hero-version-pill">v0.1.0 · Free</span>
+            <span class="studio-pill">Windows · Web · iOS · Android</span>
+          </div>
+
+          <div class="hero-title-row">
+            <div class="hero-app-icon">
+              <img src="./assets/icon-192.png" alt="Vivid Studio icon" />
+            </div>
+            <h1>Vivid Studio</h1>
+          </div>
+
+          <p class="hero-lead">
+            A fast, flat-studio digital painting, animation, real-time collaboration, and online art
+            catalogue app—with zero-download auto-updates and crash-safe recovery built in.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="button is-primary"
+              id="hero-win-download"
+              href="https://github.com/Redrepost95/Vivid/releases/latest/download/Vivid-Studio-Setup-0.1.0.exe"
+            >
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M8 2.5v7.5M4.8 7L8 10.2 11.2 7M2.5 13.5h11" />
+              </svg>
+              <span>Download Windows Installer (.exe)</span>
+            </a>
+            <a
+              class="button"
+              href="https://vivid.redrepost84.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Launch Live Web App</span>
+            </a>
+            <a
+              class="button"
+              id="hero-github-link"
+              href="https://github.com/Redrepost95/Vivid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub Repo</span>
+            </a>
+          </div>
+
+          <p class="hero-meta-note" id="release-status-note">
+            Windows x64 NSIS Setup · Shares live Catalogue &amp; Collab rooms across desktop, web,
+            and mobile.
+          </p>
+        </div>
+
+        <div class="hero-preview" aria-label="Studio Workspace Preview">
+          <div class="mini-window">
+            <div class="mini-window-bar">
+              <span>Vivid Studio — Canvas</span>
+              <div class="mini-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="mini-window-body">
+              <div class="mini-tools" aria-hidden="true">
+                <div class="mini-tool is-active">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M11.5 2.5l2 2L5 13H3v-2z" />
+                  </svg>
+                </div>
+                <div class="mini-tool">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M2 5.5l4-3.5 8 8-4 3.5H4.5z" />
+                  </svg>
+                </div>
+                <div class="mini-tool">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <path d="M2.5 3.5h11v9h-11zM2.5 7.5h11" />
+                  </svg>
+                </div>
+                <div class="mini-tool">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <circle cx="5.5" cy="5.5" r="2.2" />
+                    <path d="M1.8 13c.5-2 1.9-3.2 3.7-3.2s3.2 1.2 3.7 3.2" />
+                  </svg>
+                </div>
+              </div>
+              <div class="mini-canvas">
+                <svg viewBox="0 0 260 130" aria-hidden="true">
+                  <rect width="260" height="130" fill="#ffffff" />
+                  <path
+                    d="M24 96 C62 32, 118 32, 146 78 S210 108, 236 42"
+                    fill="none"
+                    stroke="#2f8cf0"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="88" cy="64" r="22" fill="rgba(47,140,240,0.14)" stroke="#2f8cf0" stroke-width="1.5" />
+                  <path
+                    d="M170 28 L205 64 L164 88 Z"
+                    fill="rgba(13,148,102,0.12)"
+                    stroke="#0d9466"
+                    stroke-width="1.5"
+                  />
+                </svg>
+                <span class="mini-cursor-tag">Collab · Live</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <strong>17 Groups</strong>
+              <span>Brushes &amp; Pens</span>
+            </div>
+            <div class="spec-cell">
+              <strong>61 Effects</strong>
+              <span>Live FX Stack</span>
+            </div>
+            <div class="spec-cell">
+              <strong>16 Blends</strong>
+              <span>Masks &amp; Text</span>
+            </div>
+            <div class="spec-cell">
+              <strong>Real-Time</strong>
+              <span>Collab &amp; Feed</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section-block" id="features">
+        <div class="section-head">
+          <div>
+            <h2>Everything in Vivid Studio</h2>
+            <p class="section-sub">Built cleanly for illustration, frame animation, collaboration, and sharing.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Filter features">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="drawing" aria-pressed="false">Drawing &amp; FX</button>
+            <button type="button" data-filter="animation" aria-pressed="false">Animation &amp; Export</button>
+            <button type="button" data-filter="social" aria-pressed="false">Collab &amp; Catalogue</button>
+            <button type="button" data-filter="platform" aria-pressed="false">Desktop &amp; Mobile</button>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-cat="drawing">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M11.5 2.5l2 2L5 13H3v-2z" />
+                </svg>
+              </span>
+              <h3>17 Brush Groups &amp; Assist</h3>
+            </div>
+            <p>
+              Pens, inks, pencils, markers, airbrushes, watercolor, bristle, pastel, sparkles, and
+              decorations with smoothing, stylus pressure curves, Shape Brush, Symmetry, Ruler, and
+              Kaleidoscope guides.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Stylus Pressure</span>
+              <span class="feature-tag">Symmetry &amp; Ruler</span>
+              <span class="feature-tag">Shape Assist</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="drawing">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M8 2.5L14 5.5 8 8.5 2 5.5zM2 8.5l6 3 6-3M2 11.5l6 3 6-3" />
+                </svg>
+              </span>
+              <h3>Layers, Masks &amp; Text</h3>
+            </div>
+            <p>
+              16 blend modes (Multiply, Screen, Add, Overlay, Hue, and more), Alpha Lock, Clipping
+              Masks, opacity sliders, Reference tracing layers, persistent Animation Backgrounds, and
+              editable Vector/Font Text layers.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">16 Blend Modes</span>
+              <span class="feature-tag">Alpha Lock</span>
+              <span class="feature-tag">Clipping Masks</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="drawing">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="8" cy="8" r="5.5" />
+                  <path d="M8 2.5v11M2.5 8h11" />
+                </svg>
+              </span>
+              <h3>61 FX, Selection &amp; Warp</h3>
+            </div>
+            <p>
+              Adjust Color, Blur &amp; Sharpen, Style &amp; Glass, Draw &amp; Generate, and Noise
+              &amp; Glitch filters with live preview. Includes Freehand Lasso selection, Smudge,
+              Liquify (Push/Shrink/Enlarge/Smooth), and Scale/Perspective/Mesh transform.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">61 Filters</span>
+              <span class="feature-tag">Liquify</span>
+              <span class="feature-tag">Mesh Transform</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="animation">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="2" y="3" width="12" height="10" />
+                  <path d="M6.5 6l4 2-4 2z" fill="currentColor" stroke="none" />
+                </svg>
+              </span>
+              <h3>Frame Animation &amp; Onion Skin</h3>
+            </div>
+            <p>
+              Timeline editor with configurable FPS, frame holds, duplicate/blank frame modes,
+              custom tinted Onion Skinning before &amp; after, persistent backgrounds across frames,
+              and looping playback.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Onion Skin</span>
+              <span class="feature-tag">Frame Holds</span>
+              <span class="feature-tag">Audio-Free Loop</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="animation">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M8 2.5v7.5M5 7l3 3 3-3M2.5 13h11" />
+                </svg>
+              </span>
+              <h3>Timelapse, PSD &amp; Batch Import</h3>
+            </div>
+            <p>
+              Records full painting timelapses automatically for replay or video export. Export to
+              PNG, JPEG, WebP, Animated GIF, WebM Video, layered PSD, or ZIP—plus import whole
+              folders of images/videos directly from disk.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Layered PSD</span>
+              <span class="feature-tag">GIF / WebM</span>
+              <span class="feature-tag">Folder Import</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="social">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="5.5" cy="5.5" r="2.2" />
+                  <path d="M1.8 13c.5-2 1.9-3.2 3.7-3.2s3.2 1.2 3.7 3.2" />
+                  <circle cx="11.2" cy="5.8" r="1.8" />
+                  <path d="M10.2 9.8c1.8.2 3.1 1.4 3.6 3.2" />
+                </svg>
+              </span>
+              <h3>Real-Time Collab Mode</h3>
+            </div>
+            <p>
+              Turn any artwork or animation collaborative with a 16-character code. Live colored
+              cursors, shared stroke/layer/keyframe/lasso highlights, local-only undo/redo, pinned
+              notes, and draggable chat with cursor bubbles.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Low-Latency WS</span>
+              <span class="feature-tag">Local Undo</span>
+              <span class="feature-tag">Notes &amp; Chat</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="social">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="2.5" y="2.5" width="11" height="11" />
+                  <path d="M2.5 10.5l3-3 2.5 2.5 2-2 3.5 3.5" />
+                </svg>
+              </span>
+              <h3>Online Art Catalogue &amp; Remix</h3>
+            </div>
+            <p>
+              Browse For You, Latest, and Following feeds. Publish multi-slide art or GIFs with
+              tags, 13+/16+/18+/gore spoiler covers, Save/Copy/Remix permissions, editable posts
+              (marked Edited for all), and threaded comment replies.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Editable Posts</span>
+              <span class="feature-tag">Comment Replies</span>
+              <span class="feature-tag">Layer Remixing</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="social">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M4.2 6.8a3.8 3.8 0 017.6 0c0 3.2 1.4 4.5 1.7 4.7H2.5c.3-.2 1.7-1.5 1.7-4.7z" />
+                  <path d="M6.4 13a1.7 1.7 0 003.2 0" />
+                </svg>
+              </span>
+              <h3>Notifications &amp; Account Sync</h3>
+            </div>
+            <p>
+              Catalogue notification bell for likes, comments, replies, new followers, and followed
+              artists' posts, plus official iOS/Android push &amp; Windows desktop alerts. Accounts
+              sync artwork cleanly while preserving signed-out local art.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">iOS / Android Push</span>
+              <span class="feature-tag">Cloud Art Sync</span>
+              <span class="feature-tag">Alert Toggles</span>
+            </div>
+          </article>
+
+          <article class="feature-card" data-cat="platform">
+            <div class="feature-card-head">
+              <span class="feature-icon">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M13 8a5 5 0 11-1.5-3.5M13 2.5v2.5h-2.5" />
+                </svg>
+              </span>
+              <h3>Crash Recovery &amp; Auto-Updater</h3>
+            </div>
+            <p>
+              Write-ahead IndexedDB checkpoints recover unsaved work after sudden closes or crashes.
+              Desktop and installed web apps check for updates silently in the background and apply
+              them once idle with zero manual downloads.
+            </p>
+            <div class="feature-tags">
+              <span class="feature-tag">Crash Recovery</span>
+              <span class="feature-tag">Silent Updates</span>
+              <span class="feature-tag">65+ Settings</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section class="section-block" id="downloads">
+        <div class="section-head">
+          <div>
+            <h2>Downloads &amp; Platforms</h2>
+            <p class="section-sub">Use the Windows installer or run Vivid live in any browser or phone.</p>
+          </div>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card is-featured">
+            <div class="download-card-head">
+              <h3>Windows Desktop (.exe)</h3>
+              <span class="studio-pill is-accent">Electron App</span>
+            </div>
+            <p>
+              Dedicated desktop app with NSIS wizard installer, Start Menu &amp; Desktop shortcuts,
+              system tray, Windows Action Center alerts, offline canvas fallback, and auto-updates.
+            </p>
+            <ol class="download-steps">
+              <li>Download <strong>Vivid-Studio-Setup-0.1.0.exe</strong></li>
+              <li>Run setup and choose your install folder</li>
+              <li>Sign in or draw offline right from Desktop</li>
+            </ol>
+            <div class="download-actions">
+              <a
+                class="button is-primary"
+                id="win-setup-download"
+                href="https://github.com/Redrepost95/Vivid/releases/latest/download/Vivid-Studio-Setup-0.1.0.exe"
+                >Download Setup .exe</a
+              >
+              <a
+                class="button"
+                id="win-releases-link"
+                href="https://github.com/Redrepost95/Vivid/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                >All Releases</a
+              >
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="download-card-head">
+              <h3>Web App (Live Online)</h3>
+              <span class="studio-pill">PC · Mac · Linux</span>
+            </div>
+            <p>
+              Run Vivid immediately online with zero setup, built-in Studio Installer, local folder
+              sync on Chromium browsers, and the exact same Catalogue &amp; Collab servers.
+            </p>
+            <ol class="download-steps">
+              <li>Open <strong>vivid.redrepost84.workers.dev</strong></li>
+              <li>Click the topbar Install icon anytime</li>
+              <li>Updates push silently without re-downloading</li>
+            </ol>
+            <div class="download-actions">
+              <a
+                class="button is-primary"
+                href="https://vivid.redrepost84.workers.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Vivid Online</a
+              >
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="download-card-head">
+              <h3>iOS &amp; Android</h3>
+              <span class="studio-pill">Mobile Studio</span>
+            </div>
+            <p>
+              Full mobile touch &amp; stylus UI with palm rejection, pinch-zoom/rotate, two-finger
+              undo, and official lock-screen push notifications.
+            </p>
+            <ol class="download-steps">
+              <li><strong>iOS Safari:</strong> Tap Share → Add to Home Screen</li>
+              <li><strong>Android Chrome:</strong> Tap Install in banner/menu</li>
+              <li>Enable alerts in <strong>Settings → Alerts</strong></li>
+            </ol>
+            <div class="download-actions">
+              <a
+                class="button"
+                href="https://vivid.redrepost84.workers.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open on Phone</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Specs & Shortcuts -->
+      <section class="section-block" id="specs">
+        <div class="section-head">
+          <div>
+            <h2>Quick Controls &amp; Formats</h2>
+            <p class="section-sub">Keyboard, stylus, and file support highlights.</p>
+          </div>
+        </div>
+
+        <div class="specs-panel">
+          <div class="spec-col">
+            <h3>Canvas &amp; Navigation Shortcuts</h3>
+            <dl class="spec-list">
+              <dt><kbd>B</kbd> / <kbd>E</kbd> / <kbd>G</kbd></dt>
+              <dd>Brush, Eraser, Flood Fill</dd>
+              <dt><kbd>I</kbd> / <kbd>T</kbd> / <kbd>L</kbd></dt>
+              <dd>Eyedropper, Text Tool, Lasso Selection</dd>
+              <dt><kbd>Shift+E</kbd></dt>
+              <dd>Open 61 Effects (FX) studio</dd>
+              <dt><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></dt>
+              <dd>Undo &amp; Redo (local-only in Collab)</dd>
+              <dt><kbd>Space</kbd> / 2-Finger</dt>
+              <dd>Pan canvas, pinch zoom &amp; twist rotate</dd>
+              <dt>2-Tap / 3-Tap</dt>
+              <dd>Touch Undo &amp; Redo gestures</dd>
+            </dl>
+          </div>
+
+          <div class="spec-col">
+            <h3>Formats, Sync &amp; Credits</h3>
+            <dl class="spec-list">
+              <dt>Exports</dt>
+              <dd>PNG, JPEG, WebP, Animated GIF, WebM Video, PSD, ZIP</dd>
+              <dt>Imports</dt>
+              <dd>Images (PNG/JPG/WebP/SVG/AVIF), GIF, Video, PSD, Disk Folders</dd>
+              <dt>Cloud Backend</dt>
+              <dd>Cloudflare Workers, D1, KV Media &amp; Durable Objects</dd>
+              <dt>Desktop Shell</dt>
+              <dd>Electron x64 with NSIS installer &amp; System Tray</dd>
+              <dt>Account Libraries</dt>
+              <dd>Signed-out local preservation + cross-device account cloud sync</dd>
+              <dt>Creator</dt>
+              <dd><strong>Made by Redrepost</strong></dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span class="footer-credit">
+          <strong>Vivid Studio</strong> — Made by <strong>Redrepost</strong>
+        </span>
+        <nav class="footer-links" aria-label="Footer links">
+          <a
+            href="https://vivid.redrepost84.workers.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Live Web App</a
+          >
+          <a
+            id="footer-releases-link"
+            href="https://github.com/Redrepost95/Vivid/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Windows Releases</a
+          >
+          <a
+            id="footer-github-link"
+            href="https://github.com/Redrepost95/Vivid"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

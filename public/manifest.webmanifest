@@ -1,0 +1,52 @@
+{
+  "id": "/",
+  "name": "Vivid Studio",
+  "short_name": "Vivid",
+  "description": "Studio drawing, animation, live collaboration, and art catalogue app",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#1e1e1e",
+  "theme_color": "#2b2b2b",
+  "categories": ["graphics", "design", "social"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Studio",
+      "url": "/"
+    },
+    {
+      "name": "Art Catalogue",
+      "short_name": "Catalogue",
+      "url": "/#catalogue"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

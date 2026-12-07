@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivid concept: tools</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1e1e1e; --panel: #2b2b2b; --border: #141414; --hover: #3d3d3d;
+    --active: #4a4a4a; --text: #d4d4d4; --dim: #7d7d7d; --stage: #181818;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; overflow: hidden; background: var(--bg);
+         color: var(--text); font: 12px/1.2 "Segoe UI", system-ui, sans-serif; user-select: none; }
+  button, input { font: inherit; color: inherit; }
+  button { border: 0; background: transparent; cursor: default; }
+
+  .bar { display: flex; flex-shrink: 0; align-items: center; background: var(--panel);
+         border-bottom: 1px solid var(--border); }
+  .topbar { height: 30px; }
+  .topbar span { padding: 0 10px; }
+  .topbar strong { margin: 0 auto; padding-right: 200px; }
+  .viewbar { height: 30px; justify-content: center; gap: 32px; color: var(--dim); }
+
+  .work { display: flex; flex: 1; min-height: 0; }
+
+  /* Tool rail */
+  .rail { display: flex; flex-direction: column; flex-shrink: 0; width: 44px;
+          background: var(--panel); border-right: 1px solid var(--border); }
+  .tool { position: relative; display: grid; place-items: center; height: 44px; }
+  .tool:hover { background: var(--hover); }
+  .tool[aria-pressed="true"] { background: var(--active); box-shadow: inset 2px 0 var(--text); }
+  .tool kbd { position: absolute; right: 3px; bottom: 2px; color: var(--dim); font: 9px "Segoe UI", sans-serif; }
+  .swatch { width: 28px; height: 28px; margin: auto 8px 8px; border: 1px solid var(--text); }
+
+  /* Options panel */
+  .panel { display: flex; flex-direction: column; flex-shrink: 0; width: 230px; overflow: auto;
+           background: var(--panel); border-right: 1px solid var(--border); }
+  .panel h2 { padding: 8px 10px; border-block: 1px solid var(--border); font-size: 11px;
+              font-weight: 600; text-transform: uppercase; color: var(--dim); }
+  section { display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+
+  .brush { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 10px;
+           border-bottom: 1px solid var(--border); text-align: left; }
+  .brush:hover { background: var(--hover); }
+  .brush[aria-pressed="true"] { background: var(--active); }
+  .brush svg { width: 100%; height: 22px; }
+
+  .slider { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 8px 10px 0; }
+  .slider output { color: var(--dim); }
+  input[type="range"] { grid-column: 1 / -1; width: 100%; height: 16px; appearance: none; background: transparent; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 4px; background: var(--border); }
+  input[type="range"]::-webkit-slider-thumb { width: 8px; height: 14px; margin-top: -5px; appearance: none; background: var(--text); }
+  .check { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+  .check input { accent-color: var(--dim); }
+  .hint { padding: 10px; color: var(--dim); line-height: 1.5; }
+
+  /* Colour picker */
+  .picker { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding: 0 10px 10px; }
+  .picker h2 { margin: 0 -10px; }
+  .sv { position: relative; height: 130px; cursor: crosshair; touch-action: none; }
+  .sv i { position: absolute; width: 8px; height: 8px; margin: -4px; border: 1px solid #fff; outline: 1px solid #000; pointer-events: none; }
+  .hue::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00); }
+  .hue::-webkit-slider-thumb { margin-top: -2px !important; }
+  .hex { height: 24px; padding: 0 6px; background: var(--bg); border: 1px solid var(--border); text-transform: uppercase; }
+
+  /* Canvas mock */
+  .stage { position: relative; display: grid; flex: 1; place-items: center; min-width: 0;
+           overflow: hidden; background: var(--stage); }
+  .paper { width: min(70%, 70vh); aspect-ratio: 1; background: #fff; outline: 1px solid var(--dim); }
+  .cursor { position: absolute; border: 1px solid #000; outline: 1px solid #fff; border-radius: 50% !important;
+            transform: translate(-50%, -50%); pointer-events: none; }
+</style>
+</head>
+<body>
+  <header class="bar topbar">
+    <span>← Back</span><span>File</span><span>View</span><span>Edit</span><span>Window</span><span>Help</span>
+    <strong>Untitled #1</strong>
+  </header>
+  <div class="bar viewbar"><span>Zoom 45 %</span><span>Rotation 0 °</span></div>
+
+  <div class="work">
+    <nav class="rail" aria-label="Tools">
+      <button class="tool" data-tool="brush" aria-pressed="true" title="Brush (B)">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor"><path d="M14 2L7.5 8.500M6 8l2 2c0 3-2.5 4-6 4 1.5-1.5.5-3 1.5-4.5S5.500 8 6 8z"/></svg><kbd>B</kbd>
+      </button>
+      <button class="tool" data-tool="eraser" aria-pressed="false" title="Eraser (E)">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor"><path d="M6 13.500L2 9.500l7.500-7.500 4.500 4.500-7 7zM5.500 6l4.500 4.500M6 13.500h8"/></svg><kbd>E</kbd>
+      </button>
+      <button class="tool" data-tool="fill" aria-pressed="false" title="Fill (G)">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor"><path d="M7 2.500l5.500 5.500-5 5L2 7.500zM2 7.500h10.500M14 10.500v3"/></svg><kbd>G</kbd>
+      </button>
+      <button class="tool" data-tool="picker" aria-pressed="false" title="Eyedropper (I)">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor"><path d="M9 4l3 3M10 5l-7 7-1 2 2-1 7-7M10.500 3l1.500-1.500 2.500 2.500L13 5.500z"/></svg><kbd>I</kbd>
+      </button>
+      <div class="swatch" id="swatch" title="Current colour"></div>
+    </nav>
+
+    <aside class="panel">
+      <section data-for="brush">
+        <h2>Brushes</h2>
+        <div id="brushes"></div>
+      </section>
+      <section data-for="brush eraser">
+        <h2 id="settings-title">Brush settings</h2>
+        <label class="slider">Size <output id="size-out"></output><input id="size" type="range" min="1" max="200" value="24"></label>
+        <label class="slider">Opacity <output id="opacity-out"></output><input id="opacity" type="range" min="1" max="100" value="100"></label>
+        <label class="slider">Smoothing <output id="smooth-out"></output><input id="smooth" type="range" min="0" max="20" value="4"></label>
+        <label class="check"><input type="checkbox" checked> Pen pressure changes size</label>
+      </section>
+      <section data-for="fill" hidden>
+        <h2>Fill settings</h2>
+        <label class="slider">Tolerance <output id="tol-out"></output><input id="tol" type="range" min="0" max="100" value="10"></label>
+      </section>
+      <section data-for="picker" hidden>
+        <h2>Eyedropper</h2>
+        <p class="hint">Click the canvas to take a colour from it.</p>
+      </section>
+
+      <div class="picker">
+        <h2>Colour</h2>
+        <div class="sv" id="sv"><i id="dot"></i></div>
+        <input class="hue" id="hue" type="range" min="0" max="359" value="210" aria-label="Hue">
+        <input class="hex" id="hex" maxlength="7" aria-label="Hex colour">
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="paper"></div>
+      <div class="cursor" id="cursor" hidden></div>
+    </main>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  let tool = "brush";
+
+  // Brushes, each with a sample stroke
+  const stroke = "M8 15 C40 -2, 70 26, 105 12 S165 4, 196 10";
+  const brushes = [
+    ["Pen (hard)", `stroke-width="4"`],
+    ["Pencil", `stroke-width="2.5" stroke-dasharray="1.5 .8" opacity=".8"`],
+    ["Marker", `stroke-width="10" opacity=".55"`],
+    ["Airbrush", `stroke-width="11" opacity=".7" style="filter:blur(3px)"`],
+  ];
+  brushes.forEach(([name, look], i) => {
+    const button = document.createElement("button");
+    button.className = "brush";
+    button.style.width = "100%";
+    button.setAttribute("aria-pressed", i === 0);
+    button.innerHTML = `<span>${name}</span><svg viewBox="0 0 204 22" preserveAspectRatio="none">
+      <path d="${stroke}" fill="none" stroke="currentColor" stroke-linecap="round" ${look}/></svg>`;
+    button.onclick = () => {
+      for (const other of $("brushes").children) other.setAttribute("aria-pressed", other === button);
+    };
+    $("brushes").append(button);
+  });
+
+  // Tool switching, by click or key
+  function pick(name) {
+    tool = name;
+    for (const b of document.querySelectorAll(".tool")) b.setAttribute("aria-pressed", b.dataset.tool === name);
+    for (const s of document.querySelectorAll("section")) s.hidden = !s.dataset.for.split(" ").includes(name);
+    $("settings-title").textContent = name === "eraser" ? "Eraser settings" : "Brush settings";
+  }
+  for (const b of document.querySelectorAll(".tool")) b.onclick = () => pick(b.dataset.tool);
+  addEventListener("keydown", (e) => {
+    if (e.target === $("hex") || e.ctrlKey || e.altKey || e.metaKey) return; // typing a colour
+    const name = { b: "brush", e: "eraser", g: "fill", i: "picker" }[e.key.toLowerCase()];
+    if (name) pick(name);
+    if (e.key === "[" || e.key === "]") {
+      $("size").value = Number($("size").value) + (e.key === "]" ? 2 : -2);
+      labels();
+    }
+  });
+
+  function labels() {
+    $("size-out").value = `${$("size").value} px`;
+    $("opacity-out").value = `${$("opacity").value} %`;
+    $("smooth-out").value = $("smooth").value;
+    $("tol-out").value = $("tol").value;
+  }
+  for (const id of ["size", "opacity", "smooth", "tol"]) $(id).oninput = labels;
+
+  // Colour picker: hue slider plus a saturation/brightness square
+  let s = 0.7, v = 0.85;
+  function hex(h, s, v) {
+    const f = (n) => {
+      const k = (n + h / 60) % 6;
+      return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))).toString(16).padStart(2, "0");
+    };
+    return `#${f(5)}${f(3)}${f(1)}`;
+  }
+  function paint(value) {
+    const h = Number($("hue").value);
+    const colour = value ?? hex(h, s, v);
+    $("sv").style.background = `linear-gradient(transparent, #000), linear-gradient(90deg, #fff, hsl(${h} 100% 50%))`;
+    $("dot").style.left = `${s * 100}%`;
+    $("dot").style.top = `${(1 - v) * 100}%`;
+    $("swatch").style.background = colour;
+    $("hex").value = colour;
+  }
+  function pickSv(e) {
+    const r = $("sv").getBoundingClientRect();
+    s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    paint();
+  }
+  $("sv").onpointerdown = (e) => { $("sv").setPointerCapture(e.pointerId); pickSv(e); };
+  $("sv").onpointermove = (e) => { if ($("sv").hasPointerCapture(e.pointerId)) pickSv(e); };
+  $("hue").oninput = () => paint();
+  $("hex").onchange = () => { if (/^#[0-9a-f]{6}$/i.test($("hex").value)) paint($("hex").value); else paint(); };
+
+  // Brush outline over the canvas, showing the real size at 45 % zoom
+  $("stage").onpointermove = (e) => {
+    const r = $("stage").getBoundingClientRect();
+    const show = tool === "brush" || tool === "eraser";
+    const size = $("size").value * 0.45;
+    $("cursor").hidden = !show;
+    Object.assign($("cursor").style, { left: `${e.clientX - r.left}px`, top: `${e.clientY - r.top}px`,
+      width: `${size}px`, height: `${size}px` });
+  };
+  $("stage").onpointerleave = () => { $("cursor").hidden = true; };
+
+  labels();
+  paint();
+</script>
+</body>
+</html>

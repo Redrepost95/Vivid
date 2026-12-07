@@ -1,0 +1,29 @@
+{
+  "name": "vivid",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Vivid Studio — digital drawing, animation, live collaboration, and online art catalogue",
+  "author": "Vivid Studio",
+  "type": "module",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:local": "vite --mode local",
+    "build": "tsc --noEmit && tsc -p tsconfig.worker.json --noEmit && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "electron:compile": "tsc -p tsconfig.electron.json && node --input-type=commonjs -e \"require('fs').writeFileSync('dist/electron/package.json', JSON.stringify({ type: 'commonjs' }))\"",
+    "electron:dev": "npm run electron:compile && node --input-type=commonjs -e \"process.env.VIVID_DEV_URL='http://localhost:5174'; const cp = require('child_process').spawn(require('electron'), ['.'], { stdio: 'inherit' }); cp.on('exit', c => process.exit(c || 0));\"",
+    "electron:build": "npm run build && npm run electron:compile",
+    "electron:dist": "npm run electron:build && electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  }
+}

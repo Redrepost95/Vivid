@@ -1,0 +1,51 @@
+{
+  "appId": "com.vivid.studio",
+  "productName": "Vivid Studio",
+  "copyright": "Vivid Studio",
+  "publish": [
+    {
+      "provider": "generic",
+      "url": "https://vivid.redrepost84.workers.dev"
+    }
+  ],
+  "directories": {
+    "output": "release",
+    "buildResources": "electron/assets"
+  },
+  "files": [
+    "dist/electron/**/*",
+    "dist/client/**/*",
+    "electron/assets/**/*",
+    "public/icon-192.png",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "electron/assets/icon.ico",
+      "to": "electron/assets/icon.ico"
+    }
+  ],
+  "win": {
+    "icon": "electron/assets/icon.ico",
+    "artifactName": "Vivid-Studio-Setup-${version}.${ext}",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Vivid Studio",
+    "installerIcon": "electron/assets/icon.ico",
+    "uninstallerIcon": "electron/assets/icon.ico",
+    "installerHeaderIcon": "electron/assets/icon.ico",
+    "deleteAppDataOnUninstall": false,
+    "include": "electron/installer.nsh"
+  }
+}

@@ -1,0 +1,9 @@
+/sw.js
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/version.json
+  Cache-Control: no-store, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
