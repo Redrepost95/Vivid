@@ -2,6 +2,7 @@ node_modules/
 dist/
 release/
 .netlify/
+.claude/
 
 # wrangler files
 .wrangler

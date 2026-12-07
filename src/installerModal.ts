@@ -85,7 +85,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
   const build = getBuildInfo();
   const dialog = document.createElement("dialog");
   dialog.className = "modal modal-installer";
-  dialog.setAttribute("aria-label", "Install Vivid Studio");
+  dialog.setAttribute("aria-label", "Install Vivid");
 
   // ---- Hero Header with Studio Grid ----
   const hero = document.createElement("header");
@@ -105,7 +105,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
   iconFrame.className = "installer-icon-frame";
   const appImg = document.createElement("img");
   appImg.src = "/icon-192.png";
-  appImg.alt = "Vivid Studio";
+  appImg.alt = "Vivid";
   appImg.width = 54;
   appImg.height = 54;
   iconFrame.append(appImg);
@@ -127,8 +127,8 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
   const title = document.createElement("h2");
   title.className = "installer-title";
   title.textContent = platform.isStandalone
-    ? "Vivid Studio Is Installed"
-    : "Install Vivid Studio";
+    ? "Vivid Is Installed"
+    : "Install Vivid";
 
   const sub = document.createElement("p");
   sub.className = "installer-subtitle";
@@ -239,7 +239,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
 
     if (htmlMode === "success") {
       const h = document.createElement("strong");
-      h.innerHTML = `${CHECK_ICON}<span>Vivid Studio Installed!</span>`;
+      h.innerHTML = `${CHECK_ICON}<span>Vivid Installed!</span>`;
       const p = document.createElement("p");
       p.textContent =
         text ??
@@ -286,7 +286,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
     const p = document.createElement("p");
     p.textContent =
       text ??
-      "Look for the Install icon in the right side of your browser's address bar, or open your browser menu → Save and share / Apps → Install Vivid Studio.";
+      "Look for the Install icon in the right side of your browser's address bar, or open your browser menu → Save and share / Apps → Install Vivid.";
     noteBox.append(h, p);
   };
 
@@ -334,7 +334,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
       installBtn.disabled = false;
       return;
     }
-    installBtn.innerHTML = `${INSTALL_ICON}<span>Install Vivid Studio</span>`;
+    installBtn.innerHTML = `${INSTALL_ICON}<span>Install Vivid</span>`;
     installBtn.disabled = installing;
   };
   syncPrimaryBtn();
@@ -381,7 +381,7 @@ export function openInstallerModal(options: OpenInstallerOptions): void {
             s3.set("done", "Installed");
             installedNow = true;
             showCallout("success");
-            showNote("Vivid Studio installed!");
+            showNote("Vivid installed!");
             options.onInstalled?.();
           } else {
             s3.set("idle", "Cancelled");

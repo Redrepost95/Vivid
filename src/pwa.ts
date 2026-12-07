@@ -1,5 +1,5 @@
 // Progressive Web App installer coordinator: captures native OS install prompts
-// and launches the custom Vivid Studio Installer across desktop, Android, and iOS.
+// and launches the custom Vivid Installer across desktop, Android, and iOS.
 import { CLOSE_ICON, INSTALL_ICON } from "./icons";
 import {
   detectInstallerPlatform,
@@ -43,15 +43,15 @@ export function setupPwa() {
   };
   activeOpenInstaller = openInstaller;
 
-  /** Compact topbar icon button to launch the custom Vivid Studio Installer (hidden once installed). */
+  /** Compact topbar icon button to launch the custom Vivid Installer (hidden once installed). */
   const createTopbarButton = (): HTMLElement | null => {
     const { isStandalone } = detectInstallerPlatform();
     if (isStandalone) return null;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "icon-button install-topbar-btn";
-    button.title = "Install Vivid Studio…";
-    button.setAttribute("aria-label", "Install Vivid Studio");
+    button.title = "Install Vivid…";
+    button.setAttribute("aria-label", "Install Vivid");
     button.innerHTML = INSTALL_ICON;
     button.addEventListener("click", openInstaller);
     return button;
@@ -76,7 +76,7 @@ export function setupPwa() {
     const copy = document.createElement("div");
     copy.className = "install-banner-text";
     const strong = document.createElement("strong");
-    strong.textContent = "Install Vivid Studio";
+    strong.textContent = "Install Vivid";
     const sub = document.createElement("span");
     sub.textContent = "Fullscreen app · silent auto-updates built in";
     copy.append(strong, sub);

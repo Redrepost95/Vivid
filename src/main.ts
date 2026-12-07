@@ -1010,7 +1010,7 @@ function showGallery(items: Item[], folderId: string, scrollTop: number): void {
       ...(pwa && !pwa.isStandalone()
         ? [
             { type: "separator" } as const,
-            { label: "Install Vivid Studio…", action: () => pwa.openInstaller() },
+            { label: "Install Vivid…", action: () => pwa.openInstaller() },
           ]
         : []),
     ],

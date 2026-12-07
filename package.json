@@ -2,8 +2,8 @@
   "name": "vivid",
   "private": true,
   "version": "0.1.0",
-  "description": "Vivid Studio — digital drawing, animation, live collaboration, and online art catalogue",
-  "author": "Vivid Studio",
+  "description": "Vivid — digital drawing, animation, live collaboration, and online art catalogue",
+  "author": "Redrepost",
   "type": "module",
   "main": "dist/electron/main.js",
   "scripts": {

@@ -1459,7 +1459,7 @@ function buildRegistry(onRefresh: () => void): ControlEntry[] {
               const b = document.createElement("button");
               b.type = "button";
               b.className = "button";
-              b.textContent = "Install Vivid Studio…";
+              b.textContent = "Install Vivid…";
               b.addEventListener("click", () => openAppInstaller());
               return b;
             })()

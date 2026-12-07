@@ -1,4 +1,4 @@
-// Vivid Studio Desktop Shell (Electron Main Process)
+// Vivid Desktop Shell (Electron Main Process)
 // Wraps Vivid's live app (with bundled offline fallback), manages window bounds,
 // system tray, safe external links, and native OS desktop notifications.
 import {
@@ -149,7 +149,7 @@ function buildAppMenu(): void {
           },
         },
         { type: "separator" },
-        { role: "quit", label: "Exit Vivid Studio" },
+        { role: "quit", label: "Exit Vivid" },
       ],
     },
     {
@@ -170,10 +170,10 @@ function createTray(): void {
   if (tray) return;
   const icon = getAppIcon();
   tray = new Tray(icon.isEmpty() ? icon : icon.resize({ width: 16, height: 16 }));
-  tray.setToolTip("Vivid Studio");
+  tray.setToolTip("Vivid");
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: "Open Vivid Studio", click: () => focusMainWindow() },
+      { label: "Open Vivid", click: () => focusMainWindow() },
       { label: "Art Catalogue", click: () => focusMainWindow("catalogue") },
       {
         label: "Check for Updates",
@@ -183,7 +183,7 @@ function createTray(): void {
         },
       },
       { type: "separator" },
-      { label: "Quit Vivid Studio", click: () => app.quit() },
+      { label: "Quit Vivid", click: () => app.quit() },
     ]),
   );
   tray.on("click", () => focusMainWindow());
@@ -201,7 +201,7 @@ function createMainWindow(): void {
     height: state.height,
     minWidth: 760,
     minHeight: 540,
-    title: "Vivid Studio",
+    title: "Vivid",
     backgroundColor: "#1e1e1e",
     icon: icon.isEmpty() ? undefined : icon,
     show: false,
@@ -292,12 +292,15 @@ function createMainWindow(): void {
   void mainWindow.loadURL(ENTRY_URL);
 }
 
+// Ensure taskbar, notifications, and app menu consistently display Vivid
+app.setName("Vivid");
+
 // Single instance lock
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
 } else {
-  app.setAppUserModelId("com.vivid.studio");
+  app.setAppUserModelId("com.vivid.app");
   process.env.VIVID_APP_VERSION = app.getVersion();
 
   app.on("second-instance", () => focusMainWindow());
@@ -324,7 +327,7 @@ ipcMain.handle(
     if (!isAllowedIpcSender(event) || !Notification.isSupported()) return false;
     const icon = getAppIcon();
     const toast = new Notification({
-      title: String(payload?.title || "Vivid Studio").slice(0, 100),
+      title: String(payload?.title || "Vivid").slice(0, 100),
       body: String(payload?.body || "").slice(0, 240),
       icon: icon.isEmpty() ? undefined : icon,
     });
@@ -339,7 +342,7 @@ ipcMain.handle(
 ipcMain.on("vivid:unread-count", (event, count: unknown) => {
   if (!isAllowedIpcSender(event)) return;
   const n = typeof count === "number" && Number.isFinite(count) ? Math.max(0, Math.round(count)) : 0;
-  tray?.setToolTip(n > 0 ? `Vivid Studio (${n} unread)` : "Vivid Studio");
+  tray?.setToolTip(n > 0 ? `Vivid (${n} unread)` : "Vivid");
 });
 
 ipcMain.handle("vivid:open-external", (event, rawUrl: unknown) => {

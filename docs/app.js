@@ -1,10 +1,10 @@
-// Interactive category filtering, topbar active tab state, and automatic GitHub Releases URL resolution.
+// Screenshot switcher, feature category filtering, topbar nav state, and GitHub Releases URL resolution.
 (() => {
   const DEFAULT_OWNER = "Redrepost95";
   const DEFAULT_REPO = "Vivid";
-  const FALLBACK_INSTALLER = "Vivid-Studio-Setup-0.1.0.exe";
+  const FALLBACK_INSTALLER = "Vivid-Setup-0.1.0.exe";
 
-  // 1. Detect GitHub Pages owner/repo when deployed to <owner>.github.io/<repo>/
+  // 1. Resolve <owner>.github.io/<repo>/ dynamically when deployed
   let owner = DEFAULT_OWNER;
   let repo = DEFAULT_REPO;
   const host = location.hostname;
@@ -32,7 +32,6 @@
   setHref("hero-win-download", defaultExeUrl);
   setHref("win-setup-download", defaultExeUrl);
 
-  // Query latest release asset when hosted on GitHub Pages (optional best-effort)
   if (host.endsWith(".github.io")) {
     fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`)
       .then((res) => (res.ok ? res.json() : null))
@@ -49,22 +48,68 @@
           setHref("win-setup-download", exeAsset.browser_download_url);
         }
         if (tag) {
-          const pill = document.getElementById("hero-version-pill");
-          if (pill) pill.textContent = `${tag} · Free`;
+          const note = document.getElementById("release-status-note");
+          if (note) {
+            note.innerHTML = `<strong>${tag}</strong> · Free · Windows Setup (.exe) &amp; synced cross-device Web app`;
+          }
         }
       })
       .catch(() => {
-        // Ignore if repo has no published GitHub Release yet or rate limited
+        // Ignore when release hasn't been published yet or rate limited
       });
   }
 
-  // 2. Feature category filter tabs
+  // 2. Hero real screenshot switcher
+  const SCREENS = {
+    workspace: {
+      src: "./assets/preview-workspace.png",
+      label: "— Workspace",
+      alt: "Vivid workspace showing the brush panel, canvas stage, color selector, and layers dock",
+    },
+    fx: {
+      src: "./assets/preview-fx.png",
+      label: "— 61 Effects (FX)",
+      alt: "Vivid Effects browser displaying live filter previews",
+    },
+    dashboard: {
+      src: "./assets/preview-dashboard.png",
+      label: "— Dashboard",
+      alt: "Vivid library dashboard showing projects and online Catalogue switcher",
+    },
+  };
+
+  const screenTabs = Array.from(document.querySelectorAll("[data-screen]"));
+  const previewImg = document.getElementById("preview-image");
+  const previewCap = document.getElementById("preview-caption");
+
+  for (const tab of screenTabs) {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.screen || "workspace";
+      const cfg = SCREENS[key] || SCREENS.workspace;
+      for (const t of screenTabs) {
+        t.setAttribute("aria-selected", String(t === tab));
+      }
+      if (previewImg instanceof HTMLImageElement) {
+        previewImg.src = cfg.src;
+        previewImg.alt = cfg.alt;
+      }
+      if (previewCap) {
+        previewCap.textContent = cfg.label;
+      }
+    });
+  }
+
+  // 3. Feature category filter tabs
   const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
-  const cards = Array.from(document.querySelectorAll(".feature-card"));
+  const featureGrid = document.getElementById("feature-grid");
+  const cards = Array.from(document.querySelectorAll(".feature-cell"));
 
   const applyFilter = (category) => {
     for (const btn of filterBtns) {
       btn.setAttribute("aria-pressed", String(btn.dataset.filter === category));
+    }
+    if (featureGrid) {
+      featureGrid.classList.toggle("is-filtered", category !== "all");
     }
     for (const card of cards) {
       const cat = card.dataset.cat || "";
@@ -78,16 +123,15 @@
     });
   }
 
-  // 3. Topbar active section indicator
+  // 4. Topbar active section indicator
   const navTabs = Array.from(document.querySelectorAll("[data-nav]"));
-  const syncActiveNav = (id) => {
-    for (const tab of navTabs) {
-      tab.classList.toggle("is-active", tab.dataset.nav === id);
-    }
-  };
   for (const tab of navTabs) {
     tab.addEventListener("click", () => {
-      if (tab.dataset.nav) syncActiveNav(tab.dataset.nav);
+      const id = tab.dataset.nav;
+      if (!id) return;
+      for (const t of navTabs) {
+        t.classList.toggle("is-active", t.dataset.nav === id);
+      }
     });
   }
 })();

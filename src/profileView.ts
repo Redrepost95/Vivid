@@ -236,7 +236,7 @@ export function createProfileScreen({
             : filter === "animations"
               ? "No animation posts yet."
               : currentProfile?.isSelf
-                ? "You haven't posted any artwork yet. Share something from your Vivid studio!"
+                ? "You haven't posted any artwork yet. Share something from Vivid!"
                 : "No art posts yet.";
         empty.append(msg);
         if (currentProfile?.isSelf && filter !== "likes") {

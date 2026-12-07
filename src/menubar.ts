@@ -73,7 +73,7 @@ export function openAboutModal(): void {
   const content = document.createElement("div");
   content.className = "text-field about-modal";
   content.innerHTML =
-    `<p><strong>Vivid Studio</strong> <small class="note">(${build.isDev ? "Dev" : build.buildId.slice(0, 16)})</small></p>` +
+    `<p><strong>Vivid</strong> <small class="note">(${build.isDev ? "Dev" : build.buildId.slice(0, 16)})</small></p>` +
     `<p class="note">Fast browser-native digital painting, animation, live collaboration, and online art catalogue with zero-download auto-updates.</p>` +
     `<p class="note">Use <strong>Ctrl+,</strong> (or <strong>File → Settings</strong>) anytime to customize UI theme, notifications, stylus curves, shortcuts, and performance.</p>`;
   openModal({

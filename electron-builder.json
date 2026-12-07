@@ -1,7 +1,7 @@
 {
-  "appId": "com.vivid.studio",
-  "productName": "Vivid Studio",
-  "copyright": "Vivid Studio",
+  "appId": "com.vivid.app",
+  "productName": "Vivid",
+  "copyright": "Redrepost",
   "publish": [
     {
       "provider": "generic",
@@ -27,7 +27,7 @@
   ],
   "win": {
     "icon": "electron/assets/icon.ico",
-    "artifactName": "Vivid-Studio-Setup-${version}.${ext}",
+    "artifactName": "Vivid-Setup-${version}.${ext}",
     "target": [
       {
         "target": "nsis",
@@ -41,7 +41,8 @@
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Vivid Studio",
+    "shortcutName": "Vivid",
+    "uninstallDisplayName": "Vivid",
     "installerIcon": "electron/assets/icon.ico",
     "uninstallerIcon": "electron/assets/icon.ico",
     "installerHeaderIcon": "electron/assets/icon.ico",
